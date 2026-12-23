@@ -1,0 +1,42 @@
+---
+import { IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-react';
+---
+
+<style>
+    .about-me {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem;
+    }
+
+    .about-me-column {
+        flex: 1;
+        padding: 1rem;
+    }
+</style>
+
+<section id="about" class="container-xl about-me">
+    <div class="row row-cards align-items-center">
+        <div class="col-lg-7">
+            <h2 class="card-title mb-3">
+                Soy Eddie!
+            </h2>
+            <p class="mb-0">
+                Soy un desarrollador apasionado por el diseño y la tecnología, con experiencia en la creación de aplicaciones web. Me encanta aprender nuevas tecnologías y mejorar mis habilidades constantemente.
+            </p>
+        </div>
+        <div class="col-lg-5 text-center">
+            <img src="/images/eddie.jpg" alt="Eddie" class="avatar avatar-xl rounded-circle mb-3" />
+            <div class="social-networks d-flex justify-content-center gap-3">
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <IconBrandGithub size={28} stroke={1.8} aria-hidden="true" />
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <IconBrandLinkedin size={28} stroke={1.8} aria-hidden="true" />
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

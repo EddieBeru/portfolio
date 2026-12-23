@@ -12,6 +12,15 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.2.2"
+    "@astrojs/react": "^7.1.10",
+    "@lucide/astro": "^1.92.0",
+    "@tabler/core": "^1.6.1",
+    "@tabler/icons-react": "^3.48.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.2.10",
+    "lucide-react": "^1.49.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

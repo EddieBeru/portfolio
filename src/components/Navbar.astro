@@ -1,0 +1,28 @@
+---
+import { House } from "@lucide/astro";
+import { LayoutGridCircles } from "@lucide/astro";
+---
+
+<style>
+  .floating-navbar {
+    width: fit-content;
+    backdrop-filter: blur(1px) !important;
+    background-color: color-mix(
+      in srgb,
+      var(--pink),
+      transparent 80%
+    ) !important;
+  }
+</style>
+
+<header
+  class="navbar navbar-expand navbar-dark bg-transparent rounded-pill shadow-sm border px-4 gap-3 items-center justify-content-center floating-navbar"
+  style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000;"
+>
+  <a class="my-auto active">
+    <House size={32} />
+  </a>
+  <a class="my-auto">
+    <LayoutGridCircles size={32} />
+  </a>
+</header>

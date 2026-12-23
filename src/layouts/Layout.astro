@@ -1,0 +1,37 @@
+---
+export interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+
+import "@tabler/core/dist/css/tabler.min.css";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/hero/Hero.astro";
+import HeroToNavbar from "../components/HeroToNavbar.astro";
+import HeroSpace from "../components/hero/HeroSpace.astro";
+
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+    </style>
+  </head>
+  <body>
+    <Navbar />
+    <HeroToNavbar>
+      <Hero />
+    </HeroToNavbar>
+    <HeroSpace />
+    <HeroSpace />
+    <HeroSpace />
+    <HeroSpace />
+
+    <slot />
+  </body>
+</html>

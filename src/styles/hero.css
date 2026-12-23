@@ -1,0 +1,110 @@
+@keyframes shrink {
+  0% {
+    height: 150vh;
+  }
+  100% {
+    height: 10rem;
+  }
+}
+
+@keyframes shrinkBG {
+    to {
+      clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% 9rem,
+        94.17% 9rem,
+        88.23% 9rem,
+        82.4% 9rem,
+        76.46% 9rem,
+        70.63% 9rem,
+        64.69% 9rem,
+        58.85% 9rem,
+        52.92% 9rem,
+        47.08% 9rem,
+        41.15% 9rem,
+        35.31% 9rem,
+        29.38% 9rem,
+        23.54% 9rem,
+        17.6% 9rem,
+        11.77% 9rem,
+        5.83% 9rem,
+        0% 9rem
+      );
+    }
+  }
+
+.hero-content {
+  position: relative;
+  height: 100%;
+  padding-top: 5rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  align-items: center;
+
+  color: var(--dark-oak);
+  text-align: center;
+  text-shadow: 0px 0px 4px var(--ash-grey);
+}
+
+.hero-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  background-color: var(--black-purple);
+  animation: shrinkBG linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0% 100vh;
+
+  clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 41.11%,
+      94.17% 40.93%,
+      88.23% 41.67%,
+      82.4% 44.81%,
+      76.46% 40.74%,
+      70.63% 45.19%,
+      64.69% 43.33%,
+      58.85% 45%,
+      52.92% 43.33%,
+      47.08% 41.85%,
+      41.15% 45.37%,
+      35.31% 43.33%,
+      29.38% 40.19%,
+      23.54% 40.74%,
+      17.6% 40.93%,
+      11.77% 43.33%,
+      5.83% 42.22%,
+      0% 41.85%
+    );
+}
+
+.hero-bg img {  
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+}
+
+.hero-bg .hero-waves {
+  transform-origin: center top;
+  animation: shrink linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0% 100vh;
+}

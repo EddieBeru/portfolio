@@ -1,0 +1,13 @@
+---
+import { Image } from "astro:assets";
+import WaveGraphing from "../assets/layered-peaks-haikei.svg";
+
+import "../styles/hero.css";
+---
+
+<div class="hero-bg">
+  <Image class="hero-waves" src={WaveGraphing} alt="Fondo de olas" />
+  <div class="hero-content">
+    <slot />
+  </div>
+</div>

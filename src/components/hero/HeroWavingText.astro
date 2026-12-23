@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+export interface Props extends HTMLAttributes<"h1"> {
+  text: string;
+}
+
+const { text, ...attrs } = Astro.props;
+const letters = text.split("");
+---
+
+<h1 class="wavy-text" {...attrs}>
+  {letters.map((letter, index) => (
+    <span style={`--i: ${index};`}>{letter === " " ? "\u00A0" : letter}</span>
+  ))}
+</h1>
+
+<style>
+  .wavy-text {
+    display: flex;
+  }
+
+  .wavy-text span {
+    display: inline-block;
+    animation: wave 1.5s ease-in-out 2;
+    animation-delay: calc(0.1s * var(--i));
+  }
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+</style>
