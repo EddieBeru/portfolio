@@ -1,110 +1,95 @@
+:root {
+    --nav-height: 6rem;
+}
+
 @keyframes shrink {
   0% {
-    height: 150vh;
+    height: 68vh;
+    filter: blur(0px);
   }
   100% {
-    height: 10rem;
+    height: calc(var(--nav-height) * 1.13);
+    filter: blur(2px);
   }
 }
 
 @keyframes shrinkBG {
     to {
-      clip-path: polygon(
-        0% 0%,
-        100% 0%,
-        100% 9rem,
-        94.17% 9rem,
-        88.23% 9rem,
-        82.4% 9rem,
-        76.46% 9rem,
-        70.63% 9rem,
-        64.69% 9rem,
-        58.85% 9rem,
-        52.92% 9rem,
-        47.08% 9rem,
-        41.15% 9rem,
-        35.31% 9rem,
-        29.38% 9rem,
-        23.54% 9rem,
-        17.6% 9rem,
-        11.77% 9rem,
-        5.83% 9rem,
-        0% 9rem
-      );
+        clip-path: polygon(
+            0% 0%, 100% 0%,
+            100% var(--nav-height), 94.17% var(--nav-height),
+            88.23% var(--nav-height), 82.4% var(--nav-height),
+            76.46% var(--nav-height), 70.63% var(--nav-height),
+            64.69% var(--nav-height), 58.85% var(--nav-height),
+            52.92% var(--nav-height), 47.08% var(--nav-height),
+            41.15% var(--nav-height), 35.31% var(--nav-height),
+            29.38% var(--nav-height), 23.54% var(--nav-height),
+            17.6% var(--nav-height), 11.77% var(--nav-height),
+            5.83% var(--nav-height), 0% var(--nav-height)
+        );
     }
-  }
-
-.hero-content {
-  position: relative;
-  height: 100%;
-  padding-top: 5rem;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  align-items: center;
-
-  color: var(--dark-oak);
-  text-align: center;
-  text-shadow: 0px 0px 4px var(--ash-grey);
 }
 
 .hero-bg {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
   height: 100vh;
-  z-index: -1;
-
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-position: center top;
-  mask-position: center top;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-
+  width: 100%;
   background-color: var(--black-purple);
+  z-index: 10;
+
   animation: shrinkBG linear both;
   animation-timeline: scroll(root);
   animation-range: 0% 100vh;
 
   clip-path: polygon(
-      0% 0%,
-      100% 0%,
-      100% 41.11%,
-      94.17% 40.93%,
-      88.23% 41.67%,
-      82.4% 44.81%,
-      76.46% 40.74%,
-      70.63% 45.19%,
-      64.69% 43.33%,
-      58.85% 45%,
-      52.92% 43.33%,
-      47.08% 41.85%,
-      41.15% 45.37%,
-      35.31% 43.33%,
-      29.38% 40.19%,
-      23.54% 40.74%,
-      17.6% 40.93%,
-      11.77% 43.33%,
-      5.83% 42.22%,
-      0% 41.85%
-    );
+    0% 0%, 100% 0%,
+    100% 61.62%, 94.17% 61.34%, 88.23% 62.45%, 82.4% 67.17%,
+    76.46% 61.06%, 70.63% 67.72%, 64.69% 64.95%, 58.85% 67.45%,
+    52.92% 64.95%, 47.08% 62.73%, 41.15% 68%, 35.31% 64.95%,
+    29.38% 60.23%, 23.54% 61.06%, 17.6% 61.34%, 11.77% 64.95%,
+    5.83% 63.28%, 0% 62.73%
+  );
 }
 
-.hero-bg img {  
+.hero-bg::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  z-index: -1;
+  top: -10px;
+  left: -5px;
+  width: calc(100% + 10px);
+  height: calc(var(--nav-height) + 10px);
+  background-color: var(--dark-purple);
+  z-index: -2;
 }
 
 .hero-bg .hero-waves {
-  transform-origin: center top;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 68vh;
+  z-index: -1;
+
+  filter: blur(0px);
+
   animation: shrink linear both;
   animation-timeline: scroll(root);
   animation-range: 0% 100vh;
+}
+
+.hero-content {
+  position: relative;
+  height: 68vh;
+  padding: 5rem 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--dark-oak);
+  text-align: center;
+  text-shadow: 0px 0px 4px var(--ash-grey);
 }
