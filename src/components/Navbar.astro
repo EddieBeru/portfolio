@@ -1,28 +1,69 @@
 ---
+import "../styles/navbar.css";
 import { House } from "@lucide/astro";
 import { LayoutGridCircles } from "@lucide/astro";
+import { getIdioma, getTextos, idiomas, ruta, rutaEnOtroIdioma } from "../i18n";
+
+const idioma = getIdioma(Astro.currentLocale);
+const t = getTextos(idioma);
+const enProyecto = Astro.url.pathname.includes("/proyectos/");
+const nombres = { es: "Español", en: "English" };
 ---
 
-<style>
-  .floating-navbar {
-    width: fit-content;
-    backdrop-filter: blur(1px) !important;
-    background-color: color-mix(
-      in srgb,
-      var(--pink),
-      transparent 80%
-    ) !important;
-  }
-</style>
-
-<header
-  class="navbar navbar-expand navbar-dark bg-transparent rounded-pill shadow-sm border px-4 gap-3 items-center justify-content-center floating-navbar"
-  style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000;"
->
-  <a class="my-auto active" href="/" aria-label="Inicio">
+<header class="navbar floating-navbar">
+  <a
+    href={ruta(idioma)}
+    aria-label={t["nav.inicio"]}
+    aria-current={enProyecto ? undefined : "true"}
+    data-seccion="inicio"
+  >
     <House size={32} />
   </a>
-  <a class="my-auto" href="/#proyectos" aria-label="Proyectos">
+  <a
+    href={ruta(idioma, "/#proyectos")}
+    aria-label={t["nav.proyectos"]}
+    aria-current={enProyecto ? "true" : undefined}
+    data-seccion="proyectos"
+  >
     <LayoutGridCircles size={32} />
   </a>
+  {idiomas
+    .filter((otro) => otro !== idioma)
+    .map((otro) => (
+      <a
+        href={rutaEnOtroIdioma(otro, Astro.url.pathname)}
+        lang={otro}
+        hreflang={otro}
+        aria-label={nombres[otro]}
+      >
+        {otro.toUpperCase()}
+      </a>
+    ))}
 </header>
+
+<script>
+  // En la portada, marca el enlace de la sección que cruza el centro de la pantalla.
+  const enlaces = document.querySelectorAll<HTMLElement>("[data-seccion]");
+
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      const visible = entradas.find((entrada) => entrada.isIntersecting);
+      if (!visible) return;
+
+      enlaces.forEach((enlace) => {
+        if (enlace.dataset.seccion === visible.target.id) {
+          enlace.setAttribute("aria-current", "true");
+        } else {
+          enlace.removeAttribute("aria-current");
+        }
+      });
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+
+  if (document.querySelector("#inicio")) {
+    document
+      .querySelectorAll("#inicio, main > section[id]")
+      .forEach((seccion) => observador.observe(seccion));
+  }
+</script>
