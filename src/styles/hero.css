@@ -1,7 +1,3 @@
-:root {
-    --nav-height: 6rem;
-}
-
 @keyframes shrink {
   0% {
     height: 68vh;
@@ -88,7 +84,34 @@
   justify-content: center;
   align-items: center;
 
-  color: var(--dark-oak);
+  color: var(--text-main);
   text-align: center;
-  text-shadow: 0px 0px 4px var(--ash-grey);
+  text-shadow: 3px 3px 4px var(--text-main-shadow);
+}
+
+.hero-container {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+}
+
+/* Sin movimiento: el hero se queda en su sitio y se va con el scroll. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg {
+    position: absolute;
+    animation: none;
+  }
+
+  .hero-bg::after {
+    left: 0;
+    width: 100%;
+  }
+
+  .hero-bg .hero-waves {
+    animation: none;
+  }
 }

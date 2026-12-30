@@ -1,11 +1,14 @@
-* {
-  --black-purple: #1e0220;
-  --pink: #af007c;
-  --dark-pink: #9a007a;
-  --fushia: #850076;
-  --light-purple: #6f0072;
-  --purple: #5a006c;
-  --dark-purple: #430066;
+@import "./tokens.css";
+
+/* Reset mínimo */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
 }
 
 html {
@@ -18,30 +21,10 @@ html {
 body {
   background-color: var(--black-purple);
 
-  color: white;
-}
-
-.hero-container {
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column; 
-  justify-content: center;
+  color: var(--text-main);
 }
 
 h1 {
   font-size: 3rem;
   font-weight: bold;
-}
-
-.about-me {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-}
-
-.about-me .icon {
-  width: 1.5rem;
-  height: 1.5rem;
 }

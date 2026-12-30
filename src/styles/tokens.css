@@ -1,0 +1,19 @@
+:root {
+  /* Colores */
+  --black-purple: #1e0220;
+  --pink: #af007c;
+  --dark-pink: #9a007a;
+  --fushia: #850076;
+  --light-purple: #6f0072;
+  --purple: #5a006c;
+  --dark-purple: #430066;
+
+  --text-main: lavenderblush;
+  --text-main-shadow: rgb(194, 133, 156);
+
+  /* Medidas compartidas */
+  --nav-height: 6rem;
+  --content-width: 72rem;
+  --section-space: 5rem;
+  --page-gutter: 1.5rem;
+}
