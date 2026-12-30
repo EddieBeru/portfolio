@@ -7,16 +7,27 @@ const { title } = Astro.props;
 import "bootstrap/dist/css/bootstrap-grid.min.css";
 import "bootstrap/dist/css/bootstrap-utilities.min.css";
 import Navbar from "../components/Navbar.astro";
+import { getIdioma, idiomas, rutaEnOtroIdioma } from "../i18n";
 
 import "../styles/global.css";
+
+const idioma = getIdioma(Astro.currentLocale);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={idioma}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <!-- Versiones en otros idiomas: aparecen al definir `site` en astro.config.mjs. -->
+    {Astro.site && idiomas.map((otro) => (
+      <link
+        rel="alternate"
+        hreflang={otro}
+        href={new URL(rutaEnOtroIdioma(otro, Astro.url.pathname), Astro.site)}
+      />
+    ))}
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&display=swap");
     </style>

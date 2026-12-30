@@ -1,5 +1,8 @@
 ---
 import { IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-react';
+import { getIdioma, getTextos } from "../../i18n";
+
+const t = getTextos(getIdioma(Astro.currentLocale));
 ---
 
 <style>
@@ -31,10 +34,10 @@ import { IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-react';
     <div class="row row-cards align-items-center">
         <div class="col-lg-7">
             <h2 class="card-title mb-3">
-                Soy Eddie!
+                {t["sobreMi.titulo"]}
             </h2>
             <p class="mb-0">
-                Soy un desarrollador apasionado por el diseño y la tecnología, con experiencia en la creación de aplicaciones web. Me encanta aprender nuevas tecnologías y mejorar mis habilidades constantemente.
+                {t["sobreMi.texto"]}
             </p>
         </div>
         <div class="col-lg-5 text-center">

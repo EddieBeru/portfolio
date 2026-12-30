@@ -1,6 +1,12 @@
+---
+import { getIdioma, getTextos } from "../../i18n";
+
+const t = getTextos(getIdioma(Astro.currentLocale));
+---
+
 <section id="experiencia" class="experiencia">
-  <h2>Experiencia</h2>
-  <p>Por escribir</p>
+  <h2>{t["experiencia.titulo"]}</h2>
+  <p>{t["experiencia.texto"]}</p>
 </section>
 
 <style>

@@ -1,15 +1,22 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import HeroToNavbar from "../components/home/hero/HeroToNavbar.astro";
-import Hero from "../components/home/hero/Hero.astro";
-import HeroSpace from "../components/home/hero/HeroSpace.astro";
-import Proyectos from "../components/home/Proyectos.astro";
-import SobreMi from "../components/home/SobreMi.astro";
-import Experiencia from "../components/home/Experiencia.astro";
-import Contacto from "../components/home/Contacto.astro";
+import Layout from "../../layouts/Layout.astro";
+import HeroToNavbar from "../../components/home/hero/HeroToNavbar.astro";
+import Hero from "../../components/home/hero/Hero.astro";
+import HeroSpace from "../../components/home/hero/HeroSpace.astro";
+import Proyectos from "../../components/home/Proyectos.astro";
+import SobreMi from "../../components/home/SobreMi.astro";
+import Experiencia from "../../components/home/Experiencia.astro";
+import Contacto from "../../components/home/Contacto.astro";
+import { getIdioma, getTextos, rutasPorIdioma } from "../../i18n";
+
+export function getStaticPaths() {
+  return rutasPorIdioma();
+}
+
+const t = getTextos(getIdioma(Astro.currentLocale));
 ---
 
-<Layout title="Home">
+<Layout title={t["sitio.titulo"]}>
   <HeroToNavbar>
     <Hero />
   </HeroToNavbar>

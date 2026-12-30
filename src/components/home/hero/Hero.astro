@@ -2,11 +2,14 @@
 import HeroWavingText from "./HeroWavingText.astro";
 import CatWave from "../../../assets/cat-waving-hand.gif";
 import { Image } from "astro:assets";
+import { getIdioma, getTextos } from "../../../i18n";
+
+const t = getTextos(getIdioma(Astro.currentLocale));
 ---
 
 <div class="hero-container">
   <div style="position: relative;">
-    <HeroWavingText text="Edie's Place" style="color:white;" />
+    <HeroWavingText text={t["hero.letrero"]} style="color:white;" />
   </div>
-  <h2>Explora mis creaciones, experiencia y quién soy.</h2>
+  <h2>{t["hero.subtitulo"]}</h2>
 </div>

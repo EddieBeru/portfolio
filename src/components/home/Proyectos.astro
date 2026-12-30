@@ -1,21 +1,21 @@
 ---
-import { getCollection } from "astro:content";
+import { getIdioma, getProyectos, getTextos, ruta } from "../../i18n";
 
-const proyectos = (await getCollection("proyectos")).sort(
-  (a, b) => a.data.orden - b.data.orden,
-);
+const idioma = getIdioma(Astro.currentLocale);
+const t = getTextos(idioma);
+const proyectos = await getProyectos(idioma);
 const historias = proyectos.filter(({ data }) => data.tipo === "historia");
 const galeria = proyectos.filter(({ data }) => data.tipo === "galeria");
 ---
 
 <section id="proyectos" class="proyectos">
-  <h2>Proyectos</h2>
+  <h2>{t["proyectos.titulo"]}</h2>
 
   <!-- Historias: cada una abre su propia página. -->
   <ul>
     {historias.map(({ id, data }) => (
       <li>
-        <a href={`/proyectos/${id}`}>{data.titulo}</a>
+        <a href={ruta(idioma, `/proyectos/${id}`)}>{data.titulo}</a>
         <p>{data.resumen}</p>
       </li>
     ))}
