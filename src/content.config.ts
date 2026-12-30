@@ -2,8 +2,9 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+// Español: aquí viven todos los datos del proyecto.
 const proyectos = defineCollection({
-  loader: glob({ base: "./src/content/proyectos", pattern: "**/*.md" }),
+  loader: glob({ base: "./src/content/proyectos/es", pattern: "**/*.md" }),
   schema: z.object({
     titulo: z.string(),
     resumen: z.string(),
@@ -12,9 +13,23 @@ const proyectos = defineCollection({
     orden: z.number(),
     rol: z.string(),
     enlace: z.url().optional(),
-    // true: la página se escribe a mano en src/pages/proyectos/<nombre>.astro
+    // true: la página se escribe a mano en
+    // src/pages/[...idioma]/proyectos/<nombre>.astro
     paginaPropia: z.boolean().default(false),
   }),
 });
 
-export const collections = { proyectos };
+// Otros idiomas: mismo nombre de archivo y solo los textos que cambian.
+const traducciones = defineCollection({
+  loader: glob({
+    base: "./src/content/proyectos",
+    pattern: ["**/*.md", "!es/**"],
+  }),
+  schema: z.object({
+    titulo: z.string().optional(),
+    resumen: z.string().optional(),
+    rol: z.string().optional(),
+  }),
+});
+
+export const collections = { proyectos, traducciones };
