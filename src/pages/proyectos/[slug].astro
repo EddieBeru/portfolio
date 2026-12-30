@@ -1,0 +1,46 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const historias = await getCollection(
+    "proyectos",
+    ({ data }) => data.tipo === "historia" && !data.paginaPropia,
+  );
+  return historias.map((proyecto) => ({
+    params: { slug: proyecto.id },
+    props: { proyecto },
+  }));
+}
+
+const { proyecto } = Astro.props;
+const { titulo, resumen, rol, enlace } = proyecto.data;
+const { Content } = await render(proyecto);
+---
+
+<Layout title={titulo}>
+  <main class="proyecto">
+    <a href="/#proyectos">Volver a proyectos</a>
+    <h1>{titulo}</h1>
+    <p>{resumen}</p>
+    <p>Rol: {rol}</p>
+    {enlace && <a href={enlace}>Visitar proyecto</a>}
+    <Content />
+  </main>
+</Layout>
+
+<style>
+  .proyecto {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: calc(var(--nav-height) + 2rem) var(--page-gutter) var(--section-space);
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

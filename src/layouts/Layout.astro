@@ -4,11 +4,9 @@ export interface Props {
 }
 const { title } = Astro.props;
 
-import "@tabler/core/dist/css/tabler.min.css";
+import "bootstrap/dist/css/bootstrap-grid.min.css";
+import "bootstrap/dist/css/bootstrap-utilities.min.css";
 import Navbar from "../components/Navbar.astro";
-import Hero from "../components/hero/Hero.astro";
-import HeroToNavbar from "../components/HeroToNavbar.astro";
-import HeroSpace from "../components/hero/HeroSpace.astro";
 
 import "../styles/global.css";
 ---
@@ -17,6 +15,7 @@ import "../styles/global.css";
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&display=swap");
@@ -24,14 +23,6 @@ import "../styles/global.css";
   </head>
   <body>
     <Navbar />
-    <HeroToNavbar>
-      <Hero />
-    </HeroToNavbar>
-    <HeroSpace />
-    <HeroSpace />
-    <HeroSpace />
-    <HeroSpace />
-
     <slot />
   </body>
 </html>

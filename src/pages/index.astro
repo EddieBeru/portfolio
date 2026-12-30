@@ -1,8 +1,25 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import AboutMe from './sections/AboutMe.astro';
+import Layout from "../layouts/Layout.astro";
+import HeroToNavbar from "../components/home/hero/HeroToNavbar.astro";
+import Hero from "../components/home/hero/Hero.astro";
+import HeroSpace from "../components/home/hero/HeroSpace.astro";
+import Proyectos from "../components/home/Proyectos.astro";
+import SobreMi from "../components/home/SobreMi.astro";
+import Experiencia from "../components/home/Experiencia.astro";
+import Contacto from "../components/home/Contacto.astro";
 ---
 
 <Layout title="Home">
-	<AboutMe></AboutMe>
+  <HeroToNavbar>
+    <Hero />
+  </HeroToNavbar>
+  <HeroSpace />
+
+  <!-- El orden del recorrido se cambia aquí. -->
+  <main>
+    <Proyectos />
+    <SobreMi />
+    <Experiencia />
+    <Contacto />
+  </main>
 </Layout>

@@ -34,4 +34,10 @@ const letters = text.split("");
       transform: translateY(-20px);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wavy-text span {
+      animation: none;
+    }
+  }
 </style>

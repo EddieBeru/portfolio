@@ -1,0 +1,45 @@
+---
+import { getCollection } from "astro:content";
+
+const proyectos = (await getCollection("proyectos")).sort(
+  (a, b) => a.data.orden - b.data.orden,
+);
+const historias = proyectos.filter(({ data }) => data.tipo === "historia");
+const galeria = proyectos.filter(({ data }) => data.tipo === "galeria");
+---
+
+<section id="proyectos" class="proyectos">
+  <h2>Proyectos</h2>
+
+  <!-- Historias: cada una abre su propia página. -->
+  <ul>
+    {historias.map(({ id, data }) => (
+      <li>
+        <a href={`/proyectos/${id}`}>{data.titulo}</a>
+        <p>{data.resumen}</p>
+      </li>
+    ))}
+  </ul>
+
+  <!-- Galería: piezas breves, sin página. -->
+  <ul>
+    {galeria.map(({ data }) => (
+      <li>
+        <h3>{data.titulo}</h3>
+        <p>{data.resumen}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .proyectos {
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding: var(--section-space) var(--page-gutter);
+  }
+
+  a {
+    color: inherit;
+  }
+</style>
