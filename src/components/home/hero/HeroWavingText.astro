@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import "../../../styles/home/wavy-text.css";
 export interface Props extends HTMLAttributes<"h1"> {
   text: string;
 }
@@ -13,31 +14,3 @@ const letters = text.split("");
     <span style={`--i: ${index};`}>{letter === " " ? "\u00A0" : letter}</span>
   ))}
 </h1>
-
-<style>
-  .wavy-text {
-    display: flex;
-  }
-
-  .wavy-text span {
-    display: inline-block;
-    animation: wave 1.5s ease-in-out 2;
-    animation-delay: calc(0.1s * var(--i));
-  }
-
-  @keyframes wave {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-20px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .wavy-text span {
-      animation: none;
-    }
-  }
-</style>

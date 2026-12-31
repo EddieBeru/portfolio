@@ -1,34 +1,10 @@
 ---
 import { IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-react';
 import { getIdioma, getTextos } from "../../i18n";
+import "../../styles/home/sobre-mi.css";
 
 const t = getTextos(getIdioma(Astro.currentLocale));
 ---
-
-<style>
-    .about-me {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 2rem;
-    }
-
-    .about-me-column {
-        flex: 1;
-        padding: 1rem;
-    }
-
-    .about-me {
-      padding-top: 5rem;
-      padding-bottom: 5rem;
-    }
-
-    .about-me .icon {
-      width: 1.5rem;
-      height: 1.5rem;
-    }
-</style>
 
 <section id="sobre-mi" class="container-xl about-me">
     <div class="row row-cards align-items-center">

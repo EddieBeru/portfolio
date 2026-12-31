@@ -6,7 +6,7 @@ import { getIdioma, getTextos, idiomas, ruta, rutaEnOtroIdioma } from "../i18n";
 
 const idioma = getIdioma(Astro.currentLocale);
 const t = getTextos(idioma);
-const enProyecto = Astro.url.pathname.includes("/proyectos/");
+const enProyectos = /\/proyectos(\/|$)/.test(Astro.url.pathname);
 const nombres = { es: "Español", en: "English" };
 ---
 
@@ -14,16 +14,14 @@ const nombres = { es: "Español", en: "English" };
   <a
     href={ruta(idioma)}
     aria-label={t["nav.inicio"]}
-    aria-current={enProyecto ? undefined : "true"}
-    data-seccion="inicio"
+    aria-current={enProyectos ? undefined : "true"}
   >
     <House size={32} />
   </a>
   <a
-    href={ruta(idioma, "/#proyectos")}
+    href={ruta(idioma, "/proyectos")}
     aria-label={t["nav.proyectos"]}
-    aria-current={enProyecto ? "true" : undefined}
-    data-seccion="proyectos"
+    aria-current={enProyectos ? "true" : undefined}
   >
     <LayoutGridCircles size={32} />
   </a>
@@ -40,30 +38,3 @@ const nombres = { es: "Español", en: "English" };
       </a>
     ))}
 </header>
-
-<script>
-  // En la portada, marca el enlace de la sección que cruza el centro de la pantalla.
-  const enlaces = document.querySelectorAll<HTMLElement>("[data-seccion]");
-
-  const observador = new IntersectionObserver(
-    (entradas) => {
-      const visible = entradas.find((entrada) => entrada.isIntersecting);
-      if (!visible) return;
-
-      enlaces.forEach((enlace) => {
-        if (enlace.dataset.seccion === visible.target.id) {
-          enlace.setAttribute("aria-current", "true");
-        } else {
-          enlace.removeAttribute("aria-current");
-        }
-      });
-    },
-    { rootMargin: "-50% 0px -50% 0px" },
-  );
-
-  if (document.querySelector("#inicio")) {
-    document
-      .querySelectorAll("#inicio, main > section[id]")
-      .forEach((seccion) => observador.observe(seccion));
-  }
-</script>

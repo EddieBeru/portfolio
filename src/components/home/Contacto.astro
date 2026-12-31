@@ -1,5 +1,6 @@
 ---
 import { getIdioma, getTextos } from "../../i18n";
+import "../../styles/home/contacto.css";
 
 const t = getTextos(getIdioma(Astro.currentLocale));
 ---
@@ -8,11 +9,3 @@ const t = getTextos(getIdioma(Astro.currentLocale));
   <h2>{t["contacto.titulo"]}</h2>
   <p>{t["contacto.texto"]}</p>
 </section>
-
-<style>
-  .contacto {
-    max-width: var(--content-width);
-    margin-inline: auto;
-    padding: var(--section-space) var(--page-gutter);
-  }
-</style>

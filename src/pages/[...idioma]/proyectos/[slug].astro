@@ -9,6 +9,7 @@ import {
   ruta,
   rutasPorIdioma,
 } from "../../../i18n";
+import "../../../styles/proyectos/historia.css";
 
 export async function getStaticPaths() {
   const historias = (await getProyectos(idiomaPrincipal)).filter(
@@ -30,7 +31,7 @@ const { Content } = await render(proyecto.contenido);
 
 <Layout title={titulo}>
   <main class="proyecto">
-    <a href={ruta(idioma, "/#proyectos")}>{t["proyectos.volver"]}</a>
+    <a href={ruta(idioma, "/proyectos")}>{t["proyectos.volver"]}</a>
     <h1>{titulo}</h1>
     <p>{resumen}</p>
     <p>{t["proyectos.rol"]}: {rol}</p>
@@ -38,19 +39,3 @@ const { Content } = await render(proyecto.contenido);
     <Content />
   </main>
 </Layout>
-
-<style>
-  .proyecto {
-    max-width: var(--content-width);
-    margin-inline: auto;
-    padding: calc(var(--nav-height) + 2rem) var(--page-gutter) var(--section-space);
-  }
-
-  h1 {
-    overflow-wrap: anywhere;
-  }
-
-  a {
-    color: inherit;
-  }
-</style>
