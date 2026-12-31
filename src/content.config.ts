@@ -8,11 +8,13 @@ const proyectos = defineCollection({
   schema: z.object({
     titulo: z.string(),
     resumen: z.string(),
-    // historia: tiene página propia. galeria: solo aparece en la portada.
+    // historia: mundo en la pila y página propia. galeria: va en "Los demás".
     tipo: z.enum(["historia", "galeria"]),
     orden: z.number(),
     rol: z.string(),
     enlace: z.url().optional(),
+    // Fondo de su mundo y de sus picos. Acepta cualquier color de CSS.
+    color: z.string().default("var(--purple)"),
     // true: la página se escribe a mano en
     // src/pages/[...idioma]/proyectos/<nombre>.astro
     paginaPropia: z.boolean().default(false),

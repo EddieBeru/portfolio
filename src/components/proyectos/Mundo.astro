@@ -1,0 +1,35 @@
+---
+// La mecánica de la pila. El arte de cada proyecto va en ./mundos/.
+import Picos from "./Picos.astro";
+import "../../styles/proyectos/mundo.css";
+
+interface Props {
+  id: string;
+  titulo: string;
+  color: string;
+  posicion: number;
+  total: number;
+}
+
+const { id, titulo, color, posicion, total } = Astro.props;
+// Cuántos mundos se le pondrán encima: sus montañas crecen para asomar detrás.
+const encima = total - posicion - 1;
+const estilo = `--posicion: ${posicion}; --encima: ${encima}; --mundo: ${color};`;
+---
+
+<!-- El ancla va fuera: así el salto funciona aunque el mundo ya esté apilado. -->
+<span id={id} class="ancla" style={estilo}></span>
+
+<section class="mundo" style={estilo} aria-labelledby={`${id}-titulo`}>
+  <h2 id={`${id}-titulo`} class="pestana">
+    <a href={`#${id}`}>{titulo}</a>
+  </h2>
+  <!-- Después de la pestaña, para que ella salga de atrás de las montañas. -->
+  <Picos
+    silueta={posicion}
+    style="transform: translateX(calc(-1rem + var(--posicion) * 2rem))"
+  />
+  <div class="escena">
+    <slot />
+  </div>
+</section>

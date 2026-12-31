@@ -1,0 +1,45 @@
+---
+// Una cordillera con dos capas: la de atrás asoma entre los picos de adelante.
+// Cada proyecto usa una silueta distinta; si hay más proyectos, se repiten.
+// Para dibujar otra: "M0 100", los puntos de izquierda a derecha y "L960 100Z".
+// En Y, 0 es lo más alto y 100 la base.
+import type { HTMLAttributes } from "astro/types";
+export interface Props extends HTMLAttributes<"svg"> {
+  silueta?: number;
+}
+
+const { silueta = 0, ...props } = Astro.props;
+
+const siluetas = [
+  {
+    atras:
+      "M0 100V42L64 26L112 40L176 18L232 44L284 32L340 48L416 20L474 44L528 30L588 46L664 16L726 42L782 28L838 46L900 22L960 40V100Z",
+    adelante:
+      "M0 100V50L48 40L104 56L160 34L220 60L276 44L330 62L398 36L462 58L516 42L578 62L646 34L712 58L768 42L828 60L886 38L960 54V100Z",
+  },
+  {
+    atras:
+      "M0 100V30L46 50L92 16L134 38L158 28L214 56L268 4L312 36L340 24L396 54L444 18L486 44L516 32L570 58L626 6L668 38L694 26L748 54L800 14L842 42L874 30L920 52L960 20V100Z",
+    adelante:
+      "M0 100V62L34 74L90 42L128 62L150 54L204 84L256 50L290 66L346 38L404 82L450 52L478 64L536 46L592 84L640 40L678 62L702 54L758 82L812 46L850 68L896 40L944 74L960 66V100Z",
+  },
+  {
+    atras:
+      "M0 100V52L58 10L98 36L124 24L176 54L224 20L262 42L320 0L366 40L394 28L446 56L498 16L538 40L590 8L640 48L672 32L716 54L770 4L814 40L846 26L894 54L936 22L960 38V100Z",
+    adelante:
+      "M0 100V70L44 54L76 68L142 38L198 82L240 50L270 64L300 56L356 84L414 44L452 66L484 52L540 80L602 36L644 64L668 56L724 84L782 48L816 66L866 42L918 80L960 58V100Z",
+  },
+];
+const { atras, adelante } = siluetas[silueta % siluetas.length];
+---
+
+<svg
+  class="picos"
+  viewBox="0 0 960 100"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  {...props}
+>
+  <path class="picos-atras" d={atras} />
+  <path class="picos-adelante" d={adelante} />
+</svg>

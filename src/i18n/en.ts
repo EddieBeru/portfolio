@@ -12,6 +12,9 @@ export const en: Partial<Textos> = {
   "proyectos.volver": "Back to projects",
   "proyectos.visitar": "Visit project",
   "proyectos.rol": "Role",
+  "proyectos.verTodos": "See all projects",
+  "proyectos.verHistoria": "See the story",
+  "proyectos.demas": "The rest",
 
   "experiencia.titulo": "Experience",
   "contacto.titulo": "Contact",

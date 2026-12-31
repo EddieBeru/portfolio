@@ -12,6 +12,9 @@ export const es = {
   "proyectos.volver": "Volver a proyectos",
   "proyectos.visitar": "Visitar proyecto",
   "proyectos.rol": "Rol",
+  "proyectos.verTodos": "Ver todos los proyectos",
+  "proyectos.verHistoria": "Ver la historia",
+  "proyectos.demas": "Los demás",
 
   "sobreMi.titulo": "Soy Eddie!",
   "sobreMi.texto":
