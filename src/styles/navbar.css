@@ -19,6 +19,7 @@
 .floating-navbar a {
   display: flex;
   align-items: center;
+  justify-content: center;
 
   color: var(--text-main-shadow);
   opacity: 0.8;

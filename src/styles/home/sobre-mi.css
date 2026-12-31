@@ -1,0 +1,22 @@
+.about-me {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+}
+
+.about-me-column {
+  flex: 1;
+  padding: 1rem;
+}
+
+.about-me {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.about-me .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}

@@ -1,0 +1,13 @@
+.proyecto {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: calc(var(--nav-height) + 2rem) var(--page-gutter) var(--section-space);
+}
+
+.proyecto h1 {
+  overflow-wrap: anywhere;
+}
+
+.proyecto a {
+  color: inherit;
+}

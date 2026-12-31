@@ -1,0 +1,16 @@
+.intro,
+.demas {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--section-space) var(--page-gutter);
+}
+
+.intro {
+  padding-top: calc(var(--nav-height) + 2rem);
+  /* Deja sitio para las montañas y la pestaña del primer mundo. */
+  padding-bottom: calc(var(--pestana) + var(--section-space));
+}
+
+.pila a {
+  color: inherit;
+}

@@ -16,4 +16,9 @@
   --content-width: 72rem;
   --section-space: 5rem;
   --page-gutter: 1.5rem;
+
+  /* Pila de proyectos */
+  --picos: 2.5rem; /* alto de las montañas del último mundo */
+  --picos-extra: 1rem; /* cuánto más alta es cada cordillera de atrás */
+  --pestana: 6rem; /* desde la base de las montañas hasta el tope del nombre */
 }

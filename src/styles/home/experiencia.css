@@ -1,0 +1,5 @@
+.experiencia {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--section-space) var(--page-gutter);
+}

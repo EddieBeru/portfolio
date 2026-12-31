@@ -1,0 +1,94 @@
+.ancla {
+  display: block;
+  scroll-margin-top: var(--pestana);
+}
+
+.mundo {
+  --tope: calc(var(--nav-height) + var(--pestana));
+  /* Color de la capa lejana de sus montañas. */
+  --mundo-lejos: oklch(from var(--mundo) calc(l + 0.12) c h);
+
+  position: sticky;
+  overflow-x: clip;
+  top: var(--tope);
+  height: calc(100svh - var(--tope));
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--mundo);
+}
+
+.mundo .picos {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  /* Más ancha que la pantalla, para moverla sin dejar huecos. */
+  left: -8rem;
+  width: calc(100% + 16rem);
+  height: calc(var(--picos) + var(--encima) * var(--picos-extra));
+  pointer-events: none;
+}
+
+.picos-atras {
+  fill: var(--mundo-lejos);
+}
+
+.picos-adelante {
+  fill: var(--mundo);
+}
+
+.pestana {
+  --paso: 33%;
+
+  display: flex;
+  align-items: flex-start;
+  flex: none;
+  height: var(--pestana);
+  width: fit-content;
+  max-width: var(--paso);
+  margin-top: 0;
+  margin-bottom: calc(var(--pestana) * -1);
+  padding-inline: var(--page-gutter);
+  padding-top: 0.5rem;
+  background-color: var(--mundo);
+  border-radius: 0.75rem 0.75rem 0 0;
+
+  margin-left: calc(var(--posicion) * var(--paso));
+  transform: translateY(-100%);
+
+  font-size: 1.25rem;
+}
+
+.pestana a {
+  color: inherit;
+}
+
+.escena {
+  flex: 1;
+  min-height: 0;
+  padding: var(--page-gutter);
+  /* Las montañas del siguiente mundo asoman aquí abajo. */
+  padding-bottom: var(--pestana);
+}
+
+/* Con teclado, el mundo que tiene el foco pasa al frente. */
+.mundo:has(:focus-visible) {
+  z-index: 1;
+}
+
+/* Pantallas muy bajas: sin pila, un mundo debajo del otro. */
+@media (max-height: 35rem) {
+  .mundo {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 100svh;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pestana {
+    padding-inline: 0.5rem;
+    font-size: 0.8rem;
+  }
+}
